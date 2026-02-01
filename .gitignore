@@ -1,0 +1,33 @@
+# Dependencies
+vendor/
+node_modules/
+composer.phar
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# CodeIgniter writable directories
+application/cache/*
+!application/cache/index.html
+!application/cache/.htaccess
+application/logs/*
+!application/logs/index.html
+!application/logs/.htaccess
+
+# Editor and OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Tests and coverage
+coverage/
+phpunit.xml
+clover.xml
+
+# Miscellaneous
+*.log

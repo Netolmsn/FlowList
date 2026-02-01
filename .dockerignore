@@ -1,0 +1,5 @@
+.git
+nbproject
+application/cache/*
+application/logs/*
+vendor

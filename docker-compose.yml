@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    container_name: flowlist_app
+    depends_on:
+      - db
+    env_file: .env
+    ports:
+      # Porta externa alterada para evitar conflito com outra instância
+      - "8088:80"
+    volumes:
+      - .:/var/www/html
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: flowlist_db
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./postgres-flowlist.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+    ports:
+      # Porta externa alterada para evitar conflito com outra instância local
+      - "55433:5432"
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:4
+    container_name: flowlist_adminer
+    ports:
+      # Porta alterada para evitar conflito com outras instâncias na máquina host
+      - "18081:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:
